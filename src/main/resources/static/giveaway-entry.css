@@ -1,0 +1,45 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5ee;color:#142e25;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+[hidden]{display:none!important}
+a{color:inherit}
+.site-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:#fff;padding:1rem max(5vw,1rem);border-bottom:1px solid #d8dfd5}
+.brand{font-weight:800;text-decoration:none;font-size:1.15rem}
+.shell{max-width:650px;margin:2.5rem auto;padding:0 1rem}
+.campaign-card{overflow:hidden;background:white;border:1px solid #dce3d8;border-radius:20px;box-shadow:0 12px 35px #173c2610}
+.campaign-hero{background:#123e30;color:white;padding:2rem;text-align:center}
+.small{font-size:.78rem;letter-spacing:.13em;font-weight:700;color:#ffdfa7}
+h1{line-height:1.15;font-size:clamp(2rem,6vw,3rem);margin:.5rem 0}
+h2{font-size:1.2rem;margin:1rem 0 .5rem}
+#prize{font-weight:700;color:#ffdfa7;font-size:1.3rem}
+#prize-image{display:block;max-width:100%;width:250px;max-height:250px;object-fit:contain;margin:1rem auto;border-radius:12px}
+#dates{font-size:.9rem}
+.campaign-content{padding:clamp(1.1rem,5vw,2rem)}
+#description,#rules{white-space:pre-wrap;overflow-wrap:anywhere}
+label{display:block;font-weight:650;margin-top:1rem}
+input:not([type=checkbox]){display:block;width:100%;border:1px solid #aab9ae;border-radius:10px;padding:.8rem;background:#fff;color:inherit;font:inherit}
+input:focus{outline:2px solid #38795b;outline-offset:2px}
+.consent{display:flex;align-items:flex-start;gap:.75rem;font-size:.92rem;font-weight:500}
+.consent input{width:20px;height:20px;flex-shrink:0}
+.privacy{font-size:.83rem;color:#4b6156}
+button{background:#123e30;color:white;font:inherit;font-weight:700;border:0;border-radius:10px;padding:.95rem 1rem;width:100%;margin-top:1.4rem;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+#message:not(:empty){background:#eef4e9;padding:.8rem;border-radius:8px;overflow-wrap:anywhere}
+#success{padding:1rem;background:#e7f5e9;border-radius:12px;overflow-wrap:anywhere}
+#receipt{font-family:monospace;color:#123e30}
+footer{text-align:center;padding:1rem;color:#4b6156;font-size:.85rem}
+
+.resend-btn{background:white;color:#123e30;border:1px solid #aab9ae;margin-top:.65rem}
+#entry-feedback{margin-top:1rem;padding:.85rem 1rem;border-radius:10px;font-weight:600;overflow-wrap:anywhere}
+.feedback-error{background:#fef2f2;color:#991b1b;border:1px solid #fca5a5}
+.feedback-success{background:#e7f5e9;color:#166534;border:1px solid #86efac}
+#success:not([hidden]){margin-top:1rem}
+
+
+/* Read-only account identity, populated only from a valid private invitation. */
+.instagram-account-fields{margin:1.2rem 0}
+.instagram-account-fields input[readonly]{background:#f2f5ef;border-color:#c3cfc3}
+#instagram-account-id{font-variant-numeric:tabular-nums}
+.account-help{font-size:.84rem;color:#4b6156;margin:.45rem 0 0}
+.participation-steps{padding-left:1.4rem;margin:.65rem 0}
+.participation-steps li+li{margin-top:.55rem}
+button:disabled{cursor:not-allowed}

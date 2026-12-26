@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Giveaway Participants | Sailaja Mobiles</title>
+<link rel="stylesheet" href="./admin.css">
+<script defer src="./giveaway-participants.js"></script>
+<link rel="stylesheet" href="/admin/admin-navigation.css">
+<script defer src="/admin/admin-navigation.js"></script>
+</head>
+<body>
+<header class="admin-shared-header">
+    <a class="admin-nav-brand" href="/admin/index.html" aria-label="Sailaja Mobiles admin overview">
+        <span class="admin-nav-mark" aria-hidden="true">S.</span>
+        <span class="admin-nav-brand-text"><strong>Sailaja Mobiles</strong><small>Store administration</small></span>
+    </a>
+    <nav class="admin-nav-links" aria-label="Admin navigation">
+        <a href="/admin/index.html">Products</a>
+        <a href="/admin/giveaways.html" aria-current="page">Giveaways</a>
+        <a href="/admin/services.html">Store services</a>
+        <a href="/" target="_blank" rel="noopener">View website</a>
+        <button class="admin-nav-signout button secondary" id="admin-shared-logout" type="button" disabled>Sign out</button>
+    </nav>
+</header>
+<p class="admin-nav-notice" id="admin-nav-notice" role="alert" hidden></p>
+<main class="dashboard">
+<section class="page-heading"><div><h1 id="title">Giveaway participants</h1><p id="dates"></p></div><button class="button secondary" id="refresh">Refresh</button></section>
+<p class="message" id="message" role="status" aria-live="polite">Loading…</p>
+<section class="panel">
+<h2>Public giveaway information link</h2>
+<p>This link only displays giveaway details. Registration requires a private invitation for a specific Instagram account.</p>
+<p><a id="public-link" target="_blank" rel="noopener noreferrer"></a></p>
+<button type="button" class="button secondary" id="copy" disabled>Copy link</button>
+</section>
+<section class="panel" id="ig-panel">
+<h2>Instagram account linking</h2>
+<p id="ig-status" role="status">Loading linking information…</p>
+<form id="ig-bind" hidden>
+<label for="reel-id">Instagram Reel media ID</label>
+<input id="reel-id" inputmode="numeric" maxlength="64" type="text">
+<button type="submit" class="button primary">Link this campaign</button>
+</form>
+<form id="ig-test" hidden>
+<label for="test-account">Simulated Instagram account ID (local test only)</label>
+<input id="test-account" type="text" inputmode="numeric" pattern="[0-9]{1,64}" maxlength="64" placeholder="10001" required>
+<button class="button primary" type="submit">Generate personal test link</button>
+</form>
+<p id="test-link-wrap" hidden><a id="test-link" target="_blank" rel="noopener noreferrer">Open personal test link</a></p>
+<p id="ig-queue"></p>
+</section>
+<section class="panel">
+<h2>Winner selection</h2>
+<p id="draw-state">Checking whether entries have closed…</p>
+<button type="button" class="button primary" id="draw" disabled>Draw one random winner</button>
+<div id="winner" hidden>
+<h3>Selected winner (private)</h3>
+<p id="winner-name"></p><p id="winner-email"></p><p id="winner-code"></p><p id="winner-instagram"></p><p id="winner-count"></p>
+<p><a id="email-winner" class="button secondary">Compose winner email</a></p>
+<p>Confirm the winner privately using the original Instagram account and verified email before delivery. Only announce the entry reference publicly.</p>
+</div>
+</section>
+<section class="panel">
+<div class="panel-heading"><h2>All participants</h2><strong id="total">—</strong></div>
+<p id="verification-counts" role="status"></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Participant list"><table>
+<thead><tr><th>Name</th><th>Email</th><th>Entry reference</th><th>Registered (IST)</th><th>Email status</th><th>Instagram account (private)</th><th>Eligible</th></tr></thead>
+<tbody id="entries"></tbody></table></div>
+<p id="page-info" class="muted"></p>
+<div class="cell-actions"><button class="button secondary" id="previous" disabled>Previous</button><button class="button secondary" id="next" disabled>Next</button></div>
+</section>
+</main>
+</body>
+</html>

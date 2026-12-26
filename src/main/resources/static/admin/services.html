@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" class="admin">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store services | Sailaja Mobiles Admin</title><link rel="stylesheet" href="/store-services.css">
+<link rel="stylesheet" href="/admin/services-theme.css">
+<script defer src="/admin/store-services-admin.js"></script><link rel="stylesheet" href="/admin/admin-navigation.css">
+<script defer src="/admin/admin-navigation.js"></script>
+<link rel="stylesheet" href="/admin/customer-tools-admin.css">
+<script defer src="/admin/customer-tools-admin.js"></script>
+</head>
+<body>
+<header class="admin-shared-header">
+    <a class="admin-nav-brand" href="/admin/index.html" aria-label="Sailaja Mobiles admin overview">
+        <span class="admin-nav-mark" aria-hidden="true">S.</span>
+        <span class="admin-nav-brand-text"><strong>Sailaja Mobiles</strong><small>Store administration</small></span>
+    </a>
+    <nav class="admin-nav-links" aria-label="Admin navigation">
+        <a href="/admin/index.html">Products</a>
+        <a href="/admin/giveaways.html">Giveaways</a>
+        <a href="/admin/services.html" aria-current="page">Store services</a>
+        <a href="/" target="_blank" rel="noopener">View website</a>
+        <button class="admin-nav-signout button secondary" id="admin-shared-logout" type="button" disabled>Sign out</button>
+    </nav>
+</header>
+<p class="admin-nav-notice" id="admin-nav-notice" role="alert" hidden></p>
+<main class="wrap">
+<div class="admin-title"><h1>Store services</h1><p>Manage pickup reservations, exchange enquiries, repairs and available inventory.</p></div>
+<section class="panel">
+  <h2>Low-stock alerts</h2><p>Active, real products with available stock at or below the threshold.</p>
+  <form id="stock-filter" class="fields finder-fields"><label>Stock threshold<input id="threshold" type="number" min="0" max="100" step="1" value="3" required></label><button class="action" type="submit">Refresh alerts</button></form>
+  <div id="stock-message" class="notice" role="status" hidden></div>
+  <div class="table-scroll"><table><thead><tr><th>Code</th><th>Product</th><th>Category</th><th>Available</th><th>Alert</th></tr></thead><tbody id="stock-rows"></tbody></table></div>
+  <div class="pager"><button id="stock-prev" class="action secondary" type="button" disabled>Previous</button><span id="stock-page"></span><button id="stock-next" class="action secondary" type="button" disabled>Next</button></div>
+</section>
+<section class="panel">
+  <h2>Customer requests</h2><p>Contact the customer before confirming. Confirming pickup holds one unit; cancelling a confirmed pickup returns it. Completing a pickup does not deduct it again.</p>
+  <form id="request-filter" class="fields finder-fields">
+    <label>Service<select id="type"><option value="all">All services</option><option value="PICKUP">Pickup</option><option value="EXCHANGE">Exchange</option><option value="REPAIR">Repair</option></select></label>
+    <label>Status<select id="status"><option value="all">All statuses</option><option>NEW</option><option>CONTACTED</option><option>CONFIRMED</option><option>COMPLETED</option><option>CANCELLED</option></select></label>
+    <button class="action" type="submit">Refresh requests</button>
+  </form>
+  <p class="private">Private customer information. Use only to fulfill the requested service. Phone numbers are not verified.</p>
+  <div id="request-message" class="notice" role="status" hidden></div>
+  <div class="table-scroll"><table><thead><tr><th>Reference / service</th><th>Customer</th><th>Device / details</th><th>Visit date</th><th>Status / private note</th></tr></thead><tbody id="request-rows"></tbody></table></div>
+  <div class="pager"><button id="request-prev" class="action secondary" type="button" disabled>Previous</button><span id="request-page"></span><button id="request-next" class="action secondary" type="button" disabled>Next</button></div>
+</section>
+<section class="panel customer-tools-admin" id="compatibility-management">
+<h2>Accessory compatibility</h2>
+<p>Only link devices and accessories that staff have actually checked. Customers see enabled, visible, in-stock, non-sample accessories.</p>
+<div class="tools-search-grid">
+<form id="at-phone-search" class="tools-inline"><label>Find phone<input id="at-phone-q" maxlength="100" placeholder="Phone model or code"></label><button type="submit" class="action">Search phones</button></form>
+<form id="at-accessory-search" class="tools-inline"><label>Find accessory<input id="at-accessory-q" maxlength="100" placeholder="Accessory name or code"></label><button type="submit" class="action">Search accessories</button></form>
+</div>
+<form id="at-mapping-form" class="tools-editor">
+<div class="fields"><label>Phone<select id="at-phone" required><option value="">Search phones first</option></select></label>
+<label>Accessory<select id="at-accessory" required><option value="">Search accessories first</option></select></label>
+<label>Compatibility note (optional)<input id="at-note" maxlength="200" placeholder="Confirmed model / variant"></label></div>
+<button type="submit" class="action">Save verified compatibility</button>
+<button type="button" class="action secondary" id="at-refresh-mappings">Refresh mappings</button>
+</form>
+<p id="at-mapping-message" class="notice" role="status">Search for a phone and accessory to get started.</p>
+<div class="table-scroll"><table><thead><tr><th>Accessory</th><th>Note</th><th>Availability</th><th>Action</th></tr></thead><tbody id="at-mapping-rows"></tbody></table></div>
+</section>
+<section class="panel customer-tools-admin" id="exchange-value-management">
+<h2>Exchange value ranges</h2>
+<p>Enter a shop-approved range for an exact model and condition. Customers receive an indicative range, not a guaranteed offer.</p>
+<form id="at-value-form" class="tools-editor">
+<div class="fields"><label>Exact model and storage<input id="at-model" required maxlength="120" placeholder="Example: Vivo Y21, 64 GB"></label>
+<label>Condition<select id="at-condition" required><option value="WORKING">Working normally</option><option value="DAMAGED">Damaged but working</option><option value="NOT_WORKING">Not working</option></select></label>
+<label>Minimum (₹)<input id="at-low" type="number" min="0" max="99999999.99" step=".01" required></label>
+<label>Maximum (₹)<input id="at-high" type="number" min="0" max="99999999.99" step=".01" required></label></div>
+<label class="consent"><input id="at-enabled" type="checkbox" checked><span>Publish this range to customers</span></label>
+<button type="submit" class="action">Save range</button>
+</form>
+<form id="at-value-search" class="tools-inline"><label>Filter saved models<input id="at-value-q" maxlength="120" placeholder="Search model"></label><button type="submit" class="action secondary">Refresh ranges</button></form>
+<p id="at-value-message" class="notice" role="status"></p>
+<div class="table-scroll"><table><thead><tr><th>Model</th><th>Condition</th><th>Value range</th><th>Visibility</th><th>Action</th></tr></thead><tbody id="at-value-rows"></tbody></table></div>
+</section>
+</main>
+<footer class="wrap footer">Sailaja Mobiles · Staff only</footer>
+</body></html>

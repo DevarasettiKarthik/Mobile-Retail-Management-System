@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Giveaway | Sailaja Mobiles</title>
+<link rel="stylesheet" href="/giveaway-entry.css">
+<script src="/giveaway-entry.js" defer></script>
+</head>
+<body>
+<header class="site-header"><a href="/" class="brand">Sailaja Mobiles</a><a href="/">Back to store</a></header>
+<main class="shell">
+<section class="campaign-card" aria-labelledby="campaign-title">
+<div class="campaign-hero">
+<p class="small">SAILAJA MOBILES · KODAD</p>
+<h1 id="campaign-title">Giveaway</h1>
+<p id="prize"></p>
+<img id="prize-image" alt="" hidden>
+<p id="dates"></p>
+</div>
+<div class="campaign-content">
+<p id="message" role="status" aria-live="polite">Loading giveaway…</p>
+<div id="description" hidden></div>
+<section id="rules-section" hidden><h2>How to participate</h2><p id="rules"></p></section>
+<section id="instagram-instructions" hidden aria-labelledby="instagram-instructions-title">
+<h2 id="instagram-instructions-title">Enter through Instagram</h2>
+<ol class="participation-steps">
+<li>Watch the official Sailaja Mobiles giveaway Reel.</li>
+<li>Comment <strong>Hi Sailaja Mobiles</strong> on that Reel.</li>
+<li>Check your Instagram messages or message requests for your personal participation link.</li>
+<li>Open the link, enter your name and email, and verify your email before the giveaway closes.</li>
+</ol>
+</section>
+<form id="entry-form" hidden>
+<h2>Enter the giveaway</h2>
+<label for="full-name">Full name</label>
+<input id="full-name" name="name" autocomplete="name" maxlength="100" required>
+<label for="email">Email address</label>
+<input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+<div class="instagram-account-fields">
+<div id="instagram-username-row" hidden>
+<label for="instagram-username">Instagram username</label>
+<input id="instagram-username" readonly tabindex="0" autocomplete="off" spellcheck="false" aria-describedby="instagram-help">
+</div>
+<label for="instagram-account-id">Instagram account ID</label>
+<input id="instagram-account-id" readonly tabindex="0" autocomplete="off" spellcheck="false" aria-describedby="instagram-help">
+<p id="instagram-help" class="account-help">Linked automatically from your Instagram invitation. These details cannot be changed. Do not share your personal link.</p>
+</div>
+<p class="privacy">We use your name, email and linked Instagram account reference to administer this giveaway, verify your email address, prevent duplicate entries and contact the winner. Your email and Instagram account reference will not be displayed publicly. One entry per email and Instagram account. We request the delivery address only from the winner. No phone number, password or payment is required.</p>
+<label class="consent"><input type="checkbox" id="accept-rules" required><span>I have read the giveaway rules and agree to my details being used for this giveaway.</span></label>
+<button type="submit" id="submit" disabled>Enter giveaway</button>
+<div id="entry-feedback" role="alert" hidden></div>
+<button type="button" id="resend" class="resend-btn" disabled hidden>Resend verification email</button>
+</form>
+<div id="success" hidden>
+<h2>Check your email</h2>
+<p>We saved your registration and queued a verification email. Open its link and click Verify email to qualify for the giveaway.</p>
+<p>The link expires after 24 hours or when entries close, whichever happens first. Check your spam folder if needed.</p>
+<p>Didn't receive the email? Enter your email address above and click Resend verification email after five minutes.</p>
+</div>
+</div>
+</section>
+</main>
+<footer>Giveaways are run by Sailaja Mobiles. This promotion is not sponsored by Instagram.</footer>
+</body>
+</html>

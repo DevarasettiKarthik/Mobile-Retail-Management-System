@@ -1,0 +1,63 @@
+/* One identical header across the four admin pages. Customer pages unaffected. */
+.admin-shared-header {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    min-height: 78px;
+    padding: 16px max(3%, calc((100% - 1380px)/2));
+    background: linear-gradient(105deg,#193f35,#102f29);
+    color: #fff;
+    box-shadow: 0 5px 18px rgba(17,58,43,.15);
+    font: 600 14px/1.4 "Segoe UI",system-ui,-apple-system,sans-serif;
+    position: relative;
+    z-index: 5;
+}
+.admin-shared-header a { color: inherit; text-decoration: none; }
+.admin-nav-brand {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 11px;
+    white-space: nowrap;
+}
+.admin-nav-mark {
+    display: grid; place-items: center;
+    width: 42px; height: 42px; border-radius: 12px;
+    background: #d7ebd8; color: #153e34;
+    font-size: 25px; font-weight: 850; letter-spacing: -.1em;
+    padding-right: 3px;
+}
+.admin-nav-brand-text { display: flex; flex-direction: column; gap: 3px; }
+.admin-nav-brand-text strong { color:#fff;font-size:19px;letter-spacing:-.035em;line-height:1.22; }
+.admin-nav-brand-text small { color:#b9d1c6;font-size:12px;font-weight:400;line-height:1.25; }
+.admin-nav-links { display:flex;flex-wrap:wrap;align-items:center;gap:6px; }
+.admin-nav-links a {
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:10px 12px;min-height:40px;border:1px solid transparent;border-radius:8px;
+    color:#fff;font-weight:650;font-size:13px;white-space:nowrap;
+}
+.admin-nav-links a:hover { background:#ffffff16; }
+.admin-nav-links a[aria-current="page"] {
+    background:#ffffff12;border-color:#ffffff27;color:#e8f9ee;
+}
+.admin-shared-header .admin-nav-signout {
+    display:inline-flex;align-items:center;justify-content:center;
+    font:700 13px/1.3 "Segoe UI",system-ui,-apple-system,sans-serif;
+    min-height:40px;padding:10px 14px;
+    border:1px solid #ffffff40;border-radius:9px;
+    background:#ffffff0e;color:#fff;white-space:nowrap;cursor:pointer;
+}
+.admin-shared-header .admin-nav-signout:hover:not(:disabled) { background:#ffffff25;color:#fff; }
+.admin-shared-header .admin-nav-signout:disabled { opacity:.55;cursor:not-allowed; }
+.admin-shared-header :focus-visible { outline:2px solid #b2e5c5;outline-offset:3px; }
+.admin-nav-notice { margin:12px auto;padding:12px 15px;max-width:94%;width:1380px;border:1px solid #efd0ca;background:#fff4f1;color:#a63830;border-radius:10px;font:600 14px/1.5 "Segoe UI",system-ui,sans-serif; }
+.admin-nav-notice[hidden] { display:none!important; }
+@media(max-width:650px) {
+    .admin-shared-header { padding:14px 3%;gap:12px; }
+    .admin-nav-links { gap:4px;width:100%; }
+    .admin-nav-links a { padding:8px 9px;min-height:36px;font-size:12px; }
+    .admin-shared-header .admin-nav-signout { padding:8px 10px;min-height:36px;font-size:12px; }
+}

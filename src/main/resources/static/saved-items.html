@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="no-referrer" name="referrer"/>
+<meta content="#174c3a" name="theme-color"/>
+<title>Saved Items | Sailaja Mobiles</title>
+<!-- Styles are intentionally embedded so the customer page always loads with its layout. -->
+<style>
+:root{--ink:#172d27;--muted:#5c6c66;--green:#174c3a;--green-dark:#12382d;--green-light:#e4f0e9;--line:#dce5df;--paper:#f4f7f3;--white:#fff;--gold:#f6d59e;--radius:20px;--shadow:0 12px 34px rgba(26,64,44,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:var(--green);text-underline-offset:4px}
+button,input,select{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8aba9e;outline-offset:3px}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+.wrap{width:min(1200px,calc(100% - 64px));margin-inline:auto}
+.site-header{background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.header-inner{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+.brand{display:inline-flex;align-items:center;gap:12px;flex-shrink:0;text-decoration:none;color:var(--ink)}
+.brand-mark{display:grid;place-items:center;background:var(--green);color:white;width:42px;height:42px;border-radius:12px;font-size:22px;font-weight:850;letter-spacing:-2px;padding-right:2px}
+.brand-name{font-size:19px;font-weight:800;letter-spacing:-.55px;white-space:nowrap}
+.brand-name span{color:#347d60}
+.main-nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.main-nav a{font-size:14px;font-weight:650;color:var(--muted);text-decoration:none;border-radius:9px;padding:10px 16px;white-space:nowrap;transition:background .18s,color .18s}
+.main-nav a:hover{background:#f0f5ef;color:var(--ink)}
+.main-nav a[aria-current=page]{background:var(--green-light);color:var(--green);font-weight:750}
+main{padding-top:28px;padding-bottom:38px}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.85fr);min-height:210px;overflow:hidden;border-radius:24px;background:#164434;color:white;isolation:isolate;box-shadow:0 12px 30px rgba(25,65,48,.12)}
+.hero-copy{padding:35px 40px 38px;align-self:center;position:relative;z-index:2}
+.hero-kicker{font-size:11px;letter-spacing:1.6px;font-weight:750;color:#f5d9a4;margin:0 0 10px}
+.hero h1{font-size:clamp(32px,4.3vw,54px);font-weight:800;letter-spacing:-2px;line-height:1.12;margin:0 0 12px}
+.hero-copy p:last-child{font-size:16px;color:#e1f0e6;margin:0;max-width:570px;line-height:1.6}
+.hero-art{min-height:170px;position:relative;background:linear-gradient(90deg,#164434 0%,rgba(22,68,52,.18) 47%,rgba(22,68,52,0) 100%),url('/IMAGES/storefront-hero.webp') center/cover no-repeat,#2a6550}
+.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,39,28,.18),transparent 75%)}
+.tool-nav{margin:26px 0 22px}
+.tool-nav-heading{font-size:18px;font-weight:770;letter-spacing:-.35px;margin:0 0 13px}
+.tools-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.tool-tab{position:relative;appearance:none;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:white;border:1.5px solid #dce6df;border-radius:17px;padding:17px 16px 18px;min-height:143px;min-width:0;color:var(--ink);font-weight:inherit;box-shadow:0 3px 9px #18482d08;transition:transform .18s,box-shadow .18s,border-color .18s}
+.tool-tab:hover{transform:translateY(-3px);border-color:#8bb9a0;box-shadow:0 9px 22px #173d2a12}
+.tool-tab.active{background:#eaf3ed;border:2px solid #24714e;box-shadow:0 5px 16px #225d3d14;padding:16.5px 15.5px 17.5px}
+.tool-tab.active:after{content:"";width:6px;height:6px;position:absolute;right:13px;top:15px;background:#2e794f;border-radius:50%;box-shadow:0 0 0 4px #cae5d3}
+.tool-icon{display:grid;place-items:center;width:40px;height:40px;background:#e8f0e9;border:1px solid #dce8de;border-radius:11px;color:#265c42;font-size:23px;line-height:1;font-weight:650;margin-bottom:5px}
+.tool-tab.active .tool-icon{background:#1d6345;color:#fff;border-color:#1d6345}
+.tool-tab strong{display:block;font-size:15px;line-height:1.3;letter-spacing:-.2px;font-weight:760;overflow-wrap:anywhere}
+.tool-tab .tool-desc{display:block;font-size:12px;line-height:1.35;color:var(--muted);font-weight:500}
+.tool-count{display:inline-grid;place-items:center;min-width:20px;height:20px;background:#dfebdf;color:#245139;border-radius:20px;padding:0 5px;font-size:11px;font-weight:800;vertical-align:middle;margin-left:3px}
+.tool-pane{background:#fff;border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow);padding:30px;scroll-margin-top:20px}
+.pane-title{margin:0 0 5px;font-size:25px;line-height:1.3;letter-spacing:-.65px;font-weight:800}
+.pane-description{margin:0 0 24px;color:var(--muted);font-size:14px;max-width:760px}
+.pane-heading{display:flex;align-items:center;gap:12px;margin-bottom:7px}
+.pane-heading .tool-icon{margin:0;width:38px;height:38px;flex:none;font-size:21px}
+.pane-heading .pane-title{margin:0}
+.emi-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:stretch;gap:24px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;margin:0}
+.fields label{display:flex;flex-direction:column;gap:7px;min-width:0;color:#263e32;font-size:13px;font-weight:700}
+.fields input,.fields select{display:block;width:100%;min-height:49px;min-width:0;padding:11px 13px;border:1px solid #cfdcd2;border-radius:11px;background:#fff;color:var(--ink);font-size:15px;font-weight:500;transition:border .18s,box-shadow .18s}
+.fields input::placeholder{color:#89968d;opacity:1;font-weight:400}
+.fields input:focus,.fields select:focus{border-color:#4a976e;box-shadow:0 0 0 3px #d5ecdc;outline:none}
+.fields .wide{grid-column:1/-1}
+.action{appearance:none;display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:11px 22px;border:1px solid transparent;border-radius:11px;background:var(--green);color:white;font-size:14px;font-weight:720;text-decoration:none;line-height:1.35;transition:background .18s,box-shadow .18s;white-space:normal}
+.action:hover{background:#103b2c;box-shadow:0 5px 13px #143d2a22}
+.action.secondary{background:white;border-color:#c5d8c9;color:#285d41}
+.action.secondary:hover{background:#edf4ed;border-color:#94b89e}
+.action:disabled{opacity:.58;box-shadow:none}
+.fields>.action{align-self:end;justify-self:start}
+.fields .full-action{grid-column:1/-1;justify-self:stretch;margin-top:2px}
+.help{font-size:12px;line-height:1.65;color:#637269;margin:14px 0 0}
+.emi-result-card{display:flex;flex-direction:column;justify-content:center;min-height:255px;padding:23px;border-radius:17px;background:linear-gradient(145deg,#153d30,#225b42);color:white;position:relative;overflow:hidden}
+.emi-result-card:after{content:"";position:absolute;right:-75px;top:-110px;width:220px;height:220px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 56px #ffffff04;pointer-events:none}
+.emi-empty{position:relative;z-index:1;text-align:center;margin:auto;max-width:240px}
+.emi-empty strong{display:grid;place-items:center;margin:0 auto 14px;width:56px;height:56px;border-radius:16px;background:#ffffff1c;font-size:33px;font-weight:650;color:#efdbaf}
+.emi-empty h3{font-size:18px;margin:0 0 8px}
+.emi-empty p{color:#d7eadc;font-size:13px;margin:0}
+.emi-summary{position:relative;z-index:1}
+.emi-main{padding-bottom:15px;margin-bottom:15px;border-bottom:1px solid #ffffff35}
+.emi-summary span{color:#daeadc;font-size:12px}
+.emi-main strong{display:block;font-size:clamp(25px,3vw,36px);letter-spacing:-1.1px;line-height:1.15;margin:7px 0 2px;overflow-wrap:anywhere}
+.emi-data{display:flex;align-items:start;justify-content:space-between;gap:10px;margin:9px 0}
+.emi-data strong{font-size:14px;overflow-wrap:anywhere;text-align:right}
+.emi-total{border-top:1px solid #ffffff35;padding-top:13px;margin-top:13px}
+.emi-total strong{color:#f6d59e}
+.emi-bar{display:flex;height:9px;background:#f1d291;border-radius:20px;overflow:hidden;margin:12px 0 5px}
+.emi-bar span{height:100%;background:#93d5a8;display:block;border-radius:0}
+.emi-legend{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.emi-legend span{display:flex;align-items:center;gap:5px;font-size:10px}
+.emi-legend i{width:8px;height:8px;background:#93d5a8;border-radius:2px}
+.emi-legend .interest i{background:#f1d291}
+.notice{padding:12px 14px;border:1px solid #dce9dc;background:#edf5ec;color:#335e43;border-radius:11px;margin:16px 0;font-size:14px;overflow-wrap:anywhere}
+.notice.error{background:#fff1ef;border-color:#f1d3ce;color:#9a352d}
+.notice.success{background:#e7f5eb;border-color:#cbe8d1;color:#1e663b}
+.track-layout,.accessory-steps{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.guide-card{padding:19px 20px;border-radius:15px;border:1px solid #dde7dc;background:#f5f8f4}
+.guide-card h3{font-size:15px;margin:0 0 9px;color:#1e5138}
+.guide-card p{font-size:13px;color:#5e6d61;margin:0 0 8px}
+.guide-card a{font-size:13px;font-weight:700}
+.track-result{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px;padding:20px;background:#edf6ed;border:1px solid #d3e7d4;border-radius:15px}
+.track-result strong{font-size:17px}
+.track-result p{margin:0;flex-basis:100%;color:#435a49;font-size:14px}
+.tool-status{display:inline-block;border-radius:8px;background:#d0ead6;color:#215a36;padding:4px 10px;font-size:12px;font-weight:800;letter-spacing:.25px}
+.tool-status[data-status=CANCELLED]{background:#f6ded8;color:#9b3b2f}
+.tool-status[data-status=NEW]{background:#f8ebcd;color:#785915}
+.input-block{border:1px solid #e1e9df;background:#f8faf7;border-radius:15px;padding:17px}
+.input-block .block-title{margin:0 0 13px;text-transform:none;font-weight:750;font-size:15px;letter-spacing:-.15px}
+.input-block .fields{gap:13px}
+.input-block .fields>.action{width:100%;grid-column:1/-1}
+.product-grid,.estimate-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:17px 0}
+.product-grid:empty,.estimate-list:empty{display:none}
+.product-card,.estimate-card{padding:17px;border:1px solid #dce5dd;border-radius:15px;background:#fff;box-shadow:0 5px 16px #1c482b08;min-width:0;display:flex;flex-direction:column;gap:8px}
+.product-card img{width:100%;height:145px;object-fit:contain;background:#f6f8f5;border-radius:10px;margin-bottom:4px}
+.product-card h3,.estimate-card h4{margin:0;font-size:16px;line-height:1.3;color:#1c372a;overflow-wrap:anywhere}
+.product-card p,.estimate-card p{margin:0;font-size:13px;line-height:1.4;color:#637167;overflow-wrap:anywhere}
+.product-card .price,.estimate-card strong{font-size:20px;line-height:1.3;color:#174c3a;font-weight:800;overflow-wrap:anywhere}
+.wish-card-actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:7px}
+.wish-card-actions .action{font-size:12px;min-height:39px;padding:9px 11px;flex:1 1 auto}
+.estimate-card{background:#f6faf5}
+.wishlist-saved{padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:23px}
+.wish-search-title{font-size:18px;margin:0 0 14px;letter-spacing:-.3px}
+.text-link{display:inline-block;color:var(--green);font-size:13px;font-weight:700;text-decoration:underline}
+.footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 28px;border-top:1px solid var(--line);font-size:12px;color:#64736a}
+.footer a{font-weight:650}
+.noscript{display:block;border:1px solid #f1d3ce;background:#fff1ef;color:#9a352d;padding:14px;border-radius:11px;margin:16px 0;font-size:14px}
+@media(min-width:1200px){.track-layout .fields{grid-template-columns:1fr auto}.track-layout .fields .action{grid-column:2;grid-row:1;align-self:end}.track-layout .fields .wide{grid-column:1}}
+@media(max-width:1000px){.wrap{width:calc(100% - 48px)}.tools-tabs{gap:9px}.tool-tab{min-height:144px;padding:14px 12px}.tool-tab.active{padding:13.5px 11.5px}.tool-tab strong{font-size:14px}.tool-tab .tool-desc{font-size:11px}.hero-copy{padding:28px}.tool-pane{padding:24px}.product-grid,.estimate-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}.header-inner{min-height:auto;padding:14px 0;flex-wrap:wrap;gap:12px}.main-nav{gap:5px}.main-nav a{padding:8px 10px;font-size:13px}.hero{grid-template-columns:1fr}.hero-copy{padding:24px}.hero-art{display:none}.hero h1{font-size:36px;letter-spacing:-1px}.tools-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-tab{min-height:127px}.emi-layout,.track-layout,.accessory-steps{grid-template-columns:1fr}.emi-result-card{min-height:210px}.tool-pane{padding:22px}.product-grid,.estimate-list{grid-template-columns:repeat(2,minmax(0,1fr))}.fields>.action{width:100%;grid-column:1/-1}}
+@media(max-width:460px){.wrap{width:calc(100% - 24px)}main{padding-top:16px}.hero-copy{padding:22px 18px}.hero{border-radius:19px}.hero h1{font-size:32px}.hero-copy p:last-child{font-size:14px}.tools-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-tab{min-height:116px}.tool-pane{padding:18px;border-radius:17px}.pane-title{font-size:21px}.fields{grid-template-columns:1fr;gap:14px}.product-grid,.estimate-list{grid-template-columns:1fr}.brand-mark{width:36px;height:36px}.brand-name{font-size:18px}.emi-result-card{min-height:200px;padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script defer="" src="/storefront-config.js"></script>
+<script defer="" src="/catalogue-local.js?v=1"></script>
+<script defer="" src="/customer-tools.js?v=5"></script>
+<link href="/IMAGES/sailaja-logo.png" rel="icon" type="image/png"/>
+<link href="/page-navigation.css?v=3" rel="stylesheet"/><script defer="" src="/page-navigation.js"></script></head>
+<body>
+<header class="site-header">
+<div class="wrap header-inner">
+<a aria-label="Sailaja Mobiles homepage" class="brand" href="/"><span aria-hidden="true" class="brand-mark">S.</span><span class="brand-name">Sailaja<span>Mobiles</span></span></a>
+<div class="header-actions"><a aria-current="page" aria-label="Saved Items" class="saved-nav" href="/saved-items.html"><span aria-hidden="true" class="saved-heart">♡</span><strong class="saved-label">Saved Items</strong><span data-saved-count="">0</span></a><a class="header-enquire" data-enquiry="General Enquiry" href="/contact.html">Let’s talk ↗</a><button aria-controls="main-nav" aria-expanded="false" class="menu-toggle" id="menu-toggle" type="button">Menu ☰</button></div><nav aria-label="Main navigation" class="main-nav" id="main-nav"><a href="/">Home</a><a href="/products.html">Products</a><a href="/offers.html">Offers</a><a hidden="" href="/giveaways.html">Giveaways</a><a href="/finance.html">Finance</a><a href="/reviews.html">Reviews</a><a href="/services.html">Store Services</a><a href="/customer-tools.html">Customer Hub</a><a href="/contact.html">Visit us</a></nav>
+</div>
+</header>
+<main class="wrap" id="customer-tools">
+<section aria-labelledby="tools-title" class="hero">
+<div class="hero-copy"><p class="hero-kicker">SAILAJA MOBILES · KODAD</p><h1 id="tools-title">Saved Items</h1><p>Keep your favourite products together and check availability before visiting.</p></div>
+<div aria-hidden="true" class="hero-art"></div>
+</section>
+<noscript><p class="noscript">Please enable JavaScript to use these customer tools.</p></noscript>
+<div class="notice error" id="tools-load-error" role="status">Loading customer tools. If this message stays, refresh the page or contact the store.</div>
+<section aria-labelledby="wish-heading" class="tool-pane" data-pane="wishlist" id="tool-wishlist">
+<div class="pane-heading"><span aria-hidden="true" class="tool-icon">♡</span><h2 class="pane-title" id="wish-heading">Your saved items</h2></div>
+<p class="pane-description">Save up to 30 products in this browser and check their latest prices and availability. A saved items does not reserve stock.</p>
+<div class="wishlist-saved"><div class="notice" hidden="" id="wish-message" role="status"></div><div class="product-grid" id="wish-results"></div></div>
+<h3 class="wish-search-title">Find products to save</h3>
+<form class="fields" id="wish-search-form"><label>Product name, brand or code<input id="wish-query" maxlength="100" placeholder="Search our catalogue"/></label><button class="action secondary" type="submit">Search products</button></form>
+<div class="notice" hidden="" id="wish-search-message" role="status"></div><div class="product-grid" id="wish-search-results"></div>
+</section>
+</main>
+<footer class="wrap footer"><span>Sailaja Mobiles · Kodad</span><a href="/contact.html">Contact the store</a></footer>
+</body>
+</html>

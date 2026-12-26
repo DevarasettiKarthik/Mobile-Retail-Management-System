@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#102c28">
+<title>Admin sign in | Sailaja Mobiles</title>
+<style>
+:root{color-scheme:light;--forest:#123d33;--dark:#0c2925;--mint:#b8e5ce;--paper:#f9faf6;--ink:#172f29;--muted:#657770;--line:#d5e0d7;--accent:#286b54}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 8% 0%,#2d5b50 0%,transparent 54%),radial-gradient(ellipse at 100% 100%,#27423c 0%,transparent 60%),#0c2523;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;display:grid;place-items:center;padding:32px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.91fr);width:min(1080px,100%);min-height:620px;border:1px solid rgba(255,255,255,.16);border-radius:28px;overflow:hidden;box-shadow:0 30px 90px rgba(1,13,12,.4)}
+.brand-panel{background:linear-gradient(155deg,#1c5143,#102f29 78%);color:#fff;padding:38px 40px 0;display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden}
+.brand-panel::before{content:"";position:absolute;z-index:-1;right:-135px;top:-140px;border:1px solid #a6d6bd35;width:420px;height:420px;border-radius:50%;box-shadow:0 0 0 48px #ffffff08,0 0 0 96px #ffffff06;pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;align-self:flex-start}.monogram{height:43px;width:43px;display:grid;place-items:center;background:#e5efe3;border-radius:12px;color:#153e32;font-size:26px;font-weight:850;line-height:1;letter-spacing:-.1em;padding-right:3px}.brand strong{font-size:19px;letter-spacing:-.04em;display:block;line-height:1.2}.brand small{color:#b8cfc3;font-size:12px;letter-spacing:.04em}
+.hero-copy{margin:55px 0 26px}.hero-copy h1{font-size:clamp(34px,4.2vw,56px);line-height:1.04;letter-spacing:-.058em;font-weight:750;margin:0 0 15px}.hero-copy p{font-size:15px;line-height:1.6;max-width:365px;color:#d5e6dd;margin:0}
+.visual{position:relative;flex:1;min-height:235px;border-radius:18px 18px 0 0;overflow:hidden;background:linear-gradient(135deg,#84a99c,#28483e);margin:0 -4px;display:flex;align-items:flex-end}.visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.85)}.visual::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0e352fc4,transparent 65%);pointer-events:none}.visual-caption{position:relative;z-index:1;color:#fff;padding:18px;font-size:13px;font-weight:650;letter-spacing:.035em}
+.login-panel{background:var(--paper);padding:56px clamp(30px,5vw,63px) 36px;display:flex;flex-direction:column;justify-content:center}.login-panel h2{font-size:clamp(31px,3.8vw,43px);line-height:1.12;margin:0 0 12px;font-weight:750;letter-spacing:-.055em}.intro{color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 32px}.form-field{display:block;margin-bottom:19px}.form-field label{display:block;font-size:13px;font-weight:700;letter-spacing:.005em;margin:0 0 8px}.form-field input{width:100%;height:53px;border:1px solid #c8d5cd;border-radius:11px;background:#fff;color:var(--ink);font:inherit;padding:0 15px;box-shadow:0 1px 2px #123d3308;transition:border-color .18s,box-shadow .18s}.form-field input::placeholder{color:#82918a}.form-field input:focus{outline:none;border-color:#378067;box-shadow:0 0 0 4px #3780671c}.password-wrap{position:relative}.password-wrap input{padding-right:77px}.toggle{position:absolute;right:8px;top:8px;height:37px;padding:0 10px;background:none;border:0;border-radius:7px;color:var(--accent);font:600 13px "Segoe UI",system-ui,sans-serif;cursor:pointer}.toggle:hover{background:#e9f1ec}.signin{width:100%;min-height:54px;margin-top:8px;display:flex;justify-content:center;align-items:center;gap:13px;background:#174b3c;border:1px solid #174b3c;border-radius:12px;color:#fff;font:700 15px "Segoe UI",system-ui,sans-serif;cursor:pointer;box-shadow:0 5px 15px #174b3c25;transition:background .18s,transform .18s}.signin:hover{background:#225f4b}.signin:active{transform:translateY(1px)}.arrow{font-size:20px}.back{display:inline-flex;align-items:center;gap:8px;color:#42675a;text-decoration:none;font-size:13px;font-weight:650;margin-top:29px;align-self:flex-start}.back:hover{text-decoration:underline}.notice{font-size:13px;line-height:1.5;border-radius:9px;padding:12px;margin:0 0 18px}.notice.error{background:#fff0ee;color:#942c26;border:1px solid #f0c7c1}.notice.success{background:#e7f4eb;color:#1a6241}.staff{display:flex;align-items:center;gap:8px;border-top:1px solid #dfe6dd;margin-top:38px;padding-top:18px;font-size:12px;color:var(--muted)}.staff::before{content:"";width:8px;height:8px;border-radius:50%;background:#418368;flex:none}a:focus-visible,button:focus-visible{outline:3px solid #569d80;outline-offset:3px}[hidden]{display:none!important}
+@media(max-width:800px){body{padding:18px}main{grid-template-columns:minmax(0,1fr);width:min(520px,100%);min-height:0;border-radius:22px}.brand-panel{padding:26px 28px 25px}.hero-copy{margin:28px 0 0}.hero-copy h1{font-size:34px;margin-bottom:8px}.hero-copy p{font-size:14px}.visual{display:none}.login-panel{padding:34px 28px 29px}.intro{margin-bottom:24px}.staff{margin-top:26px}}
+@media(max-width:360px){body{padding:10px}.brand-panel,.login-panel{padding-left:20px;padding-right:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="brand-panel" aria-label="Sailaja Mobiles administration">
+    <a class="brand" href="/" aria-label="Sailaja Mobiles customer homepage">
+        <span class="monogram" aria-hidden="true">S.</span>
+        <span><strong>Sailaja Mobiles</strong><small>Kodad · Store administration</small></span>
+    </a>
+    <div class="hero-copy">
+        <h1>Manage your<br>store with ease.</h1>
+        <p>Manage products, available stock and customer service requests in one place.</p>
+    </div>
+    <div class="visual">
+        <img src="/IMAGES/storefront-hero.webp" alt="Mobile phones and electronics available at the store" onerror="this.hidden=true">
+        <span class="visual-caption">SAILAJA MOBILES · STORE ADMIN</span>
+    </div>
+</section>
+<section class="login-panel" aria-labelledby="login-title">
+    <h2 id="login-title">Admin sign in</h2>
+    <p class="intro">Enter your credentials to access the dashboard.</p>
+    {{LOGIN_NOTICE}}
+    <form action="/login" method="post" autocomplete="on">
+        <input type="hidden" name="{{CSRF_PARAMETER}}" value="{{CSRF_TOKEN}}">
+        <div class="form-field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" autocomplete="username" placeholder="Enter username" required autofocus>
+        </div>
+        <div class="form-field">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+                <input id="password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+                <button id="password-toggle" class="toggle" type="button" aria-controls="password" aria-pressed="false" hidden>Show</button>
+            </div>
+        </div>
+        <button class="signin" type="submit">Sign in <span class="arrow" aria-hidden="true">→</span></button>
+    </form>
+    <a class="back" href="/"><span aria-hidden="true">←</span> Back to customer website</a>
+    <p class="staff">Authorized store staff only</p>
+</section>
+</main>
+<script>
+(() => {
+    const password = document.getElementById("password");
+    const toggle = document.getElementById("password-toggle");
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+        const show = password.type === "password";
+        password.type = show ? "text" : "password";
+        toggle.textContent = show ? "Hide" : "Show";
+        toggle.setAttribute("aria-pressed", String(show));
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="no-referrer" name="referrer"/>
+<title>Store Services | Sailaja Mobiles</title>
+<link href="/store-services.css" rel="stylesheet"/>
+<script defer="" src="/storefront-config.js"></script>
+<script defer="" src="/catalogue-local.js?v=1"></script>
+<script defer="" src="/store-services.js?v=4"></script>
+<script defer="" src="/customer-tools.js?v=5"></script>
+<style>.tool-wish-button{background:#fff;border:1px solid #c9d9ce;color:#194e3b;border-radius:9px;padding:10px 12px;font:650 .9rem system-ui,sans-serif;min-height:42px;cursor:pointer}.tool-wish-button:hover{background:#edf5ee}.tool-wish-button:disabled{opacity:.65;cursor:default}
+/* Styling limited to the relocated accessory finder. */
+.accessory-panel .pane-heading{display:flex;align-items:center;gap:12px;margin:0 0 8px}
+.accessory-panel .pane-heading h2{margin:0}
+.accessory-panel .tool-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;color:#215c43;background:#e4f1e8;border:1px solid #d9e8dc;border-radius:12px;font-size:24px;line-height:1;font-weight:700}
+.accessory-panel .pane-description{margin:0 0 22px;color:#5e7167;font-size:.95rem}
+.accessory-panel .accessory-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.accessory-panel .input-block{padding:20px;background:#f5f8f4;border:1px solid #dce7dd;border-radius:16px;min-width:0}
+.accessory-panel .block-title{margin:0 0 12px;font-size:1rem;color:#204b38;font-weight:750}
+.accessory-panel .fields{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
+.accessory-panel .fields label{grid-column:1/-1;min-width:0}
+.accessory-panel .fields input,.accessory-panel .fields select{min-height:48px;border:1px solid #cddbcf;border-radius:10px;width:100%;min-width:0}
+.accessory-panel .fields input:focus,.accessory-panel .fields select:focus{outline:2px solid #91bfa2;outline-offset:2px}
+.accessory-panel .fields .action{grid-column:1/-1;justify-self:stretch;min-height:44px}
+.accessory-panel .product-grid{margin:16px 0}
+.accessory-panel .product-grid:empty{display:none}
+.accessory-panel .wish-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:5px}
+.accessory-panel .wish-card-actions .action{font-size:.82rem;min-height:40px;padding:9px 12px;flex:1 1 auto}
+.accessory-panel .help{margin:16px 0 0}
+@media(max-width:650px){.accessory-panel .accessory-steps{grid-template-columns:1fr}.accessory-panel .input-block{padding:15px}}
+
+/* Store Services shortcut cards match the Customer Tools styling. */
+.service-choice-title{margin:25px 0 13px;color:#18392d;font-size:1.12rem;font-weight:770;letter-spacing:-.025em}
+.shortcut-grid.service-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 25px}
+.service-shortcuts .service-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;min-height:145px;padding:16px 15px 17px;background:#fff;border:1.5px solid #dce6df;border-radius:17px;text-decoration:none;color:#172d27;box-shadow:0 3px 9px #18482d08;transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
+.service-shortcuts .service-card:hover,.service-shortcuts .service-card:focus-visible{transform:translateY(-3px);border-color:#347e58;background:#f1f8f2;box-shadow:0 9px 22px #173d2a12}
+.service-shortcuts .service-card:focus-visible{outline:3px solid #99c8a8;outline-offset:3px}
+.service-shortcuts .service-card strong{display:block;margin:0;color:#18382b;font-size:.95rem;font-weight:760;letter-spacing:-.012em;line-height:1.3;overflow-wrap:anywhere}
+.service-shortcuts .service-card .service-desc{display:block;color:#65756a;font-size:.77rem;line-height:1.4;margin:0;font-weight:500}
+.service-icon,.service-shortcuts .service-icon{display:grid;place-items:center;flex:none;width:41px;height:41px;background:#e8f0e9;border:1px solid #dce8de;border-radius:11px;color:#265c42;margin:0 0 5px}
+.service-icon .service-glyph,.service-shortcuts .service-icon .service-glyph{display:block;position:relative;width:24px;height:24px;margin:0;color:inherit;font:650 25px/24px system-ui,sans-serif;text-align:center}
+.service-icon .service-glyph::before,.service-icon .service-glyph::after{content:"";display:block;position:absolute;box-sizing:border-box}
+.glyph-search::before{width:14px;height:14px;border:2px solid currentColor;border-radius:50%;left:2px;top:2px}
+.glyph-search::after{width:9px;height:2px;background:currentColor;border-radius:2px;top:16px;left:14px;transform:rotate(45deg);transform-origin:left center}
+.glyph-headphones::before{left:3px;top:3px;width:18px;height:15px;border:2px solid currentColor;border-bottom:0;border-radius:11px 11px 0 0}
+.glyph-headphones::after{left:2px;top:12px;width:6px;height:9px;border-radius:2px;background:currentColor;box-shadow:14px 0 0 currentColor}
+.glyph-bag::before{left:3px;top:7px;width:18px;height:15px;border:2px solid currentColor;border-radius:3px}
+.glyph-bag::after{left:8px;top:2px;width:8px;height:9px;border:2px solid currentColor;border-bottom:0;border-radius:5px 5px 0 0}
+.glyph-swap::before,.glyph-swap::after{content:none!important}
+.glyph-repair::before{width:13px;height:24px;left:5.5px;top:0;background:currentColor;clip-path:polygon(0% 0%,27% 12%,27% 30%,73% 30%,73% 12%,100% 0%,100% 41%,66% 53%,66% 90%,50% 100%,34% 90%,34% 53%,0% 41%);transform:rotate(42deg)}
+.glyph-repair::after{content:none!important}
+.service-section-title{display:flex;align-items:center;gap:12px;margin:0 0 8px}
+.service-section-title h2{margin:0;line-height:1.3}
+.service-section-title .service-icon{margin:0}
+#finder,#accessories,#pickup,#exchange,#repair{scroll-margin-top:18px}
+@media(max-width:940px){.shortcut-grid.service-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.shortcut-grid.service-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.service-shortcuts .service-card{min-height:128px;padding:14px 12px}.service-shortcuts .service-card strong{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){.service-shortcuts .service-card{transition:none;transform:none}}
+
+/* Shared customer navigation, identical to Customer Tools. */
+.site-header{background:rgba(255,255,255,.97);border-bottom:1px solid #dce5df}
+.site-header .header-inner{width:min(1200px,calc(100% - 64px));margin-inline:auto;min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:26px;font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.55}
+.site-header .brand{display:inline-flex;align-items:center;gap:12px;flex-shrink:0;text-decoration:none;color:#172d27}
+.site-header .brand-mark{display:grid;place-items:center;background:#174c3a;color:white;width:42px;height:42px;border-radius:12px;font-size:22px;font-weight:850;letter-spacing:-2px;padding-right:2px}
+.site-header .brand-name{font-size:19px;font-weight:800;letter-spacing:-.55px;white-space:nowrap;color:#172d27}
+.site-header .brand-name span{color:#347d60}
+.site-header .main-nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.site-header .main-nav a{font-size:14px;font-weight:650;line-height:1.55;color:#5c6c66;text-decoration:none;border-radius:9px;padding:10px 16px;white-space:nowrap;transition:background .18s,color .18s}
+.site-header .main-nav a:hover{background:#f0f5ef;color:#172d27}
+.site-header .main-nav a[aria-current=page]{background:#e4f0e9;color:#174c3a;font-weight:750}
+.site-header .main-nav a:focus-visible,.site-header .brand:focus-visible{outline:3px solid #8aba9e;outline-offset:3px}
+@media(max-width:1000px){.site-header .header-inner{width:calc(100% - 48px)}}
+@media(max-width:760px){.site-header .header-inner{width:calc(100% - 32px);min-height:auto;padding:14px 0;flex-wrap:wrap;gap:12px}.site-header .main-nav{gap:5px}.site-header .main-nav a{padding:8px 10px;font-size:13px}}
+@media(max-width:460px){.site-header .header-inner{width:calc(100% - 24px)}.site-header .brand-mark{width:36px;height:36px}.site-header .brand-name{font-size:18px}}
+
+/* Single-panel service navigation and inventory search. */
+[hidden]{display:none!important}
+.service-shortcuts .service-card.active{background:#eaf3ed;border:2px solid #24714e;padding:15.5px 14.5px 16.5px;box-shadow:0 5px 16px #225d3d14}
+.service-shortcuts .service-card.active .service-icon{background:#1d6345;border-color:#1d6345;color:white}
+.service-shortcuts .service-card.active{position:relative}
+.service-shortcuts .service-card.active:after{content:"";position:absolute;right:13px;top:15px;width:6px;height:6px;border-radius:50%;background:#2e794f;box-shadow:0 0 0 4px #cae5d3}
+.glyph-tv::before{left:1px;top:3px;width:22px;height:15px;border:2px solid currentColor;border-radius:3px}
+.glyph-tv::after{left:7px;top:20px;width:10px;height:2px;background:currentColor;border-radius:2px}
+.glyph-audio::before{left:1px;top:7px;width:22px;height:11px;border:2px solid currentColor;border-radius:3px}
+.glyph-audio::after{left:5px;top:11px;width:3px;height:3px;background:currentColor;border-radius:50%;box-shadow:11px 0 0 currentColor}
+.glyph-keypad::before{left:5px;top:1px;width:14px;height:22px;border:2px solid currentColor;border-radius:3px}
+.glyph-keypad::after{left:9px;top:5px;width:6px;height:5px;background:currentColor;border-radius:1px;box-shadow:0 9px 0 -1px currentColor}
+.product-search-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.product-search-form label{display:flex;flex-direction:column;min-width:0;gap:6px}
+.product-search-form .action{grid-column:1/-1;justify-self:start}
+.accessory-panel .product-search-form{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.accessory-panel .product-search-form label{grid-column:auto}
+.accessory-panel .product-search-form .action{grid-column:1/-1;justify-self:start}
+.finder-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 0}
+.finder-pager span{font-size:.85rem;color:#65756a;text-align:center}
+.finder-pager .action{font-size:.85rem;min-height:40px;padding:9px 15px}
+.finder-pager .action:disabled{opacity:.5;cursor:not-allowed}
+.product-card .product-brand{font-size:.78rem;color:#52715e;font-weight:750;overflow-wrap:anywhere}
+.product-card .product-specs{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.product-card .product-card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:7px}
+.product-card .product-card-actions .action,.product-card .product-card-actions .tool-wish-button{flex:1 1 auto;min-height:40px;padding:9px 11px;font-size:.82rem}
+.accessory-modes{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0 18px;border-bottom:1px solid #dce5df;padding-bottom:13px}
+.accessory-mode{appearance:none;border:1px solid #d6e2d8;background:white;color:#28543b;font:700 .88rem system-ui,sans-serif;padding:10px 16px;border-radius:10px;cursor:pointer}
+.accessory-mode[aria-pressed=true]{background:#174c3a;color:white;border-color:#174c3a}
+.accessory-mode:focus-visible{outline:3px solid #8aba9e;outline-offset:3px}
+.accessory-panel .input-block .fields{grid-template-columns:1fr}
+@media(max-width:850px){.product-search-form,.accessory-panel .product-search-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){.product-search-form,.accessory-panel .product-search-form{grid-template-columns:1fr}.product-search-form .action,.accessory-panel .product-search-form .action{width:100%}.finder-pager{gap:7px}.finder-pager .action{width:auto;padding:8px 10px}}
+</style>
+<link href="/IMAGES/sailaja-logo.png" rel="icon" type="image/png"/>
+<link href="/page-navigation.css?v=3" rel="stylesheet"/><script defer="" src="/page-navigation.js"></script></head>
+<body>
+<header class="site-header">
+<div class="wrap header-inner">
+<a aria-label="Sailaja Mobiles homepage" class="brand" href="/"><span aria-hidden="true" class="brand-mark">S.</span><span class="brand-name">Sailaja<span>Mobiles</span></span></a>
+<div class="header-actions"><a aria-label="Saved Items" class="saved-nav" href="/saved-items.html"><span aria-hidden="true" class="saved-heart">♡</span><strong class="saved-label">Saved Items</strong><span data-saved-count="">0</span></a><a class="header-enquire" data-enquiry="General Enquiry" href="/contact.html">Let’s talk ↗</a><button aria-controls="main-nav" aria-expanded="false" class="menu-toggle" id="menu-toggle" type="button">Menu ☰</button></div><nav aria-label="Main navigation" class="main-nav" id="main-nav"><a href="/">Home</a><a href="/products.html">Products</a><a href="/offers.html">Offers</a><a hidden="" href="/giveaways.html">Giveaways</a><a href="/finance.html">Finance</a><a href="/reviews.html">Reviews</a><a aria-current="page" href="/services.html">Store Services</a><a href="/customer-tools.html">Customer Hub</a><a href="/contact.html">Visit us</a></nav>
+</div>
+</header>
+<main class="wrap">
+<section class="hero">
+<div class="hero-copy"><p class="eyebrow">SAILAJA MOBILES · KODAD</p>
+<h1>Find it. Reserve it.<br/>Collect it locally.</h1>
+<p>Find phones, televisions, audio and accessories within your budget, or arrange a store service.</p>
+<a class="action light" data-open-service="finder" href="#finder">Find my next phone</a></div>
+<div class="hero-art"><img alt="Illustrative selection of mobile phones and electronics" onerror="this.hidden=true" src="/IMAGES/storefront-hero.webp"/></div>
+</section>
+<h2 class="service-choice-title" id="service-choice-title">What would you like to do?</h2>
+<nav aria-labelledby="service-choice-title" class="shortcut-grid service-shortcuts">
+<a aria-controls="finder" aria-current="true" class="service-card active" data-service="finder" href="#finder"><span aria-hidden="true" class="service-icon"><span class="service-glyph glyph-search"></span></span><strong>Smart Mobile Finder</strong><span class="service-desc">Find and reserve a smartphone</span></a>
+<a aria-controls="accessories" class="service-card" data-service="accessories" href="#accessories"><span aria-hidden="true" class="service-icon"><span class="service-glyph glyph-headphones"></span></span><strong>Accessories Finder</strong><span class="service-desc">Search by budget or compatibility</span></a>
+<a aria-controls="tv" class="service-card" data-service="tv" href="#tv"><span aria-hidden="true" class="service-icon"><span class="service-glyph glyph-tv"></span></span><strong>TV &amp; Smart TV Finder</strong><span class="service-desc">Find televisions within your budget</span></a>
+<a aria-controls="audio" class="service-card" data-service="audio" href="#audio"><span aria-hidden="true" class="service-icon"><span class="service-glyph glyph-audio"></span></span><strong>Soundbars &amp; Speakers</strong><span class="service-desc">Find audio products by brand and budget</span></a>
+<a aria-controls="keypad" class="service-card" data-service="keypad" href="#keypad"><span aria-hidden="true" class="service-icon"><span class="service-glyph glyph-keypad"></span></span><strong>Keypad Phone Finder</strong><span class="service-desc">Compare available keypad models</span></a>
+<a aria-controls="pickup" class="service-card" data-service="pickup" href="#pickup"><span aria-hidden="true" class="service-icon"><span class="service-glyph glyph-bag"></span></span><strong>Reserve &amp; Collect</strong><span class="service-desc">Request a smartphone for pickup</span></a>
+<a aria-controls="exchange" class="service-card" data-service="exchange" href="#exchange"><span aria-hidden="true" class="service-icon"><span class="service-glyph glyph-swap">⇄</span></span><strong>Mobile exchange</strong><span class="service-desc">Ask the shop for a quotation</span></a>
+<a aria-controls="repair" class="service-card" data-service="repair" href="#repair"><span aria-hidden="true" class="service-icon"><span class="service-glyph glyph-repair"></span></span><strong>Repair booking</strong><span class="service-desc">Arrange a visit to the shop</span></a>
+</nav>
+<section class="panel" data-service-panel="finder" id="finder">
+<div class="section-head"><div><div class="service-section-title"><span aria-hidden="true" class="service-icon"><span class="service-glyph glyph-search"></span></span><h2>Smart Mobile Finder</h2></div><p>Find stocked phones using budget, brand and the information in our catalogue.</p></div></div>
+<form class="fields product-search-form" data-finder="mobile" data-prefix="finder" id="finder-form"><label>Maximum budget (₹)<input id="finder-budget" max="99999999.99" min="1" name="budget" required="" step=".01" type="number" value="25000"/></label><input name="category" type="hidden" value="all"/><label>Brand<select id="finder-brand" name="brand"><option value="">Any brand</option></select></label><label>Priority<select id="priority" name="priority"><option value="daily">Daily use / budget</option><option value="gaming">Gaming</option><option value="camera">Camera</option><option value="battery">Battery</option></select></label><label>Model or specification<input id="finder-query" maxlength="120" name="q" placeholder="e.g. A16, 128 GB, 8GB RAM"/></label><label><input name="liveOnly" type="checkbox" value="true"/> Search actual in-stock phones for reservation</label><button class="action" type="submit">Find smartphones</button></form><p aria-live="polite" class="notice" id="finder-message" role="status">Choose your budget and search available products.</p><div class="product-grid" id="finder-results"></div><div class="finder-pager" hidden="" id="finder-pager"><button class="action secondary" id="finder-prev" type="button">Previous</button><span id="finder-page"></span><button class="action secondary" id="finder-next" type="button">Next</button></div>
+<p class="help">Priority matches use the recorded specifications, not independent performance benchmarks. Only real, visible, in-stock products appear.</p>
+</section>
+<section aria-labelledby="compat-heading" class="panel accessory-panel" data-service-panel="accessories" hidden="" id="accessories">
+<div class="service-section-title"><span aria-hidden="true" class="service-icon"><span class="service-glyph glyph-headphones"></span></span><h2 id="compat-heading">Accessories Finder</h2></div>
+<p class="pane-description">Browse available accessories by brand, category and price, or check verified compatibility with your exact phone.</p>
+<div aria-label="Accessory search mode" class="accessory-modes" role="group">
+<button aria-controls="accessory-budget-view" aria-pressed="true" class="accessory-mode" data-accessory-mode="budget" type="button">Search by budget</button>
+<button aria-controls="accessory-compatible-view" aria-pressed="false" class="accessory-mode" data-accessory-mode="compatible" type="button">Check phone compatibility</button>
+</div>
+<div id="accessory-budget-view">
+<form class="fields product-search-form" data-finder="accessories" data-prefix="accessory" id="accessory-form"><label>Maximum budget (₹)<input id="accessory-budget" max="99999999.99" min="1" name="budget" required="" step=".01" type="number" value="2000"/></label><label>Category<select id="accessory-category" name="category"><option value="all">All types</option><option value="ACCESSORY">Other accessories</option><option value="CHARGER">Chargers</option><option value="CABLE">Charging cables</option><option value="EARPHONE">Earphones</option><option value="EARBUDS">Earbuds</option><option value="NECKBAND">Neckbands</option><option value="SCREEN_PROTECTOR">Screen protectors</option><option value="POUCH">Cases &amp; pouches</option><option value="POWER_BANK">Power banks</option><option value="MEMORY_CARD">Memory cards</option><option value="SMARTWATCH">Smartwatches</option></select></label><label>Brand<select id="accessory-brand" name="brand"><option value="">Any brand</option></select></label><label>Model or specification<input id="accessory-query" maxlength="120" name="q" placeholder="e.g. 25W, Type-C, case"/></label><button class="action" type="submit">Find accessories</button></form><p aria-live="polite" class="notice" id="accessory-message" role="status">Choose your budget and search available products.</p><div class="product-grid" id="accessory-results"></div><div class="finder-pager" hidden="" id="accessory-pager"><button class="action secondary" id="accessory-prev" type="button">Previous</button><span id="accessory-page"></span><button class="action secondary" id="accessory-next" type="button">Next</button></div>
+<p class="help">Budget matches are not a guarantee of compatibility. Use the phone-compatibility option or confirm fit with the store.</p>
+</div>
+<div hidden="" id="accessory-compatible-view">
+<p class="pane-description">Only staff-confirmed, available accessories for the chosen phone appear here.</p>
+<div class="accessory-steps">
+<div class="input-block"><h3 class="block-title">Search your phone</h3><form class="fields" id="compat-search"><label class="wide">Phone model or product code<input id="compat-query" maxlength="100" placeholder="e.g. Samsung A16"/></label><button class="action secondary" type="submit">Search phones</button></form></div>
+<div class="input-block"><h3 class="block-title">Select your exact model</h3><form class="fields" id="compat-form"><label class="wide">Phone<select id="compat-phone" required=""><option value="">Search for your phone first</option></select></label><button class="action" type="submit">Find accessories</button></form></div>
+</div>
+<p class="notice" hidden="" id="compat-msg" role="status"></p><div class="product-grid" id="compat-results"></div>
+<p class="help">Can't find your model? <a href="/contact.html">Ask our store.</a></p>
+</div>
+</section>
+<section class="panel" data-service-panel="tv" hidden="" id="tv"><div class="service-section-title"><span aria-hidden="true" class="service-icon"><span class="service-glyph glyph-tv"></span></span><h2>TV &amp; Smart TV Finder</h2></div><p>Search televisions by budget, brand, model, screen size or recorded smart-TV features.</p><form class="fields product-search-form" data-finder="tv" data-prefix="tv" id="tv-form"><label>Maximum budget (₹)<input id="tv-budget" max="99999999.99" min="1" name="budget" required="" step=".01" type="number" value="35000"/></label><input name="category" type="hidden" value="all"/><label>Brand<select id="tv-brand" name="brand"><option value="">Any brand</option></select></label><label>Model or specification<input id="tv-query" maxlength="120" name="q" placeholder="e.g. 43-inch, 4K, smart TV"/></label><button class="action" type="submit">Find products</button></form><p aria-live="polite" class="notice" id="tv-message" role="status">Choose your budget and search available products.</p><div class="product-grid" id="tv-results"></div><div class="finder-pager" hidden="" id="tv-pager"><button class="action secondary" id="tv-prev" type="button">Previous</button><span id="tv-page"></span><button class="action secondary" id="tv-next" type="button">Next</button></div><p class="help">Catalogue prices and specifications are illustrative; stock is not verified. Enquire with the store before purchasing.</p></section>
+<section class="panel" data-service-panel="audio" hidden="" id="audio"><div class="service-section-title"><span aria-hidden="true" class="service-icon"><span class="service-glyph glyph-audio"></span></span><h2>Soundbars &amp; Speakers</h2></div><p>Find soundbars and speakers according to your budget, brand and recorded audio specifications.</p><form class="fields product-search-form" data-finder="audio" data-prefix="audio" id="audio-form"><label>Maximum budget (₹)<input id="audio-budget" max="99999999.99" min="1" name="budget" required="" step=".01" type="number" value="10000"/></label><label>Category<select id="audio-category" name="category"><option value="all">All types</option><option value="SOUNDBAR">Soundbars</option><option value="SPEAKER">Speakers</option></select></label><label>Brand<select id="audio-brand" name="brand"><option value="">Any brand</option></select></label><label>Model or specification<input id="audio-query" maxlength="120" name="q" placeholder="e.g. Bluetooth, 2.1, 80W"/></label><button class="action" type="submit">Find products</button></form><p aria-live="polite" class="notice" id="audio-message" role="status">Choose your budget and search available products.</p><div class="product-grid" id="audio-results"></div><div class="finder-pager" hidden="" id="audio-pager"><button class="action secondary" id="audio-prev" type="button">Previous</button><span id="audio-page"></span><button class="action secondary" id="audio-next" type="button">Next</button></div><p class="help">Catalogue prices and specifications are illustrative; stock is not verified. Enquire with the store before purchasing.</p></section>
+<section class="panel" data-service-panel="keypad" hidden="" id="keypad"><div class="service-section-title"><span aria-hidden="true" class="service-icon"><span class="service-glyph glyph-keypad"></span></span><h2>Keypad Phone Finder</h2></div><p>Compare available keypad phones by brand, model, configuration and budget.</p><form class="fields product-search-form" data-finder="keypad" data-prefix="keypad" id="keypad-form"><label>Maximum budget (₹)<input id="keypad-budget" max="99999999.99" min="1" name="budget" required="" step=".01" type="number" value="5000"/></label><input name="category" type="hidden" value="all"/><label>Brand<select id="keypad-brand" name="brand"><option value="">Any brand</option></select></label><label>Model or specification<input id="keypad-query" maxlength="120" name="q" placeholder="e.g. dual SIM, 4G"/></label><button class="action" type="submit">Find products</button></form><p aria-live="polite" class="notice" id="keypad-message" role="status">Choose your budget and search available products.</p><div class="product-grid" id="keypad-results"></div><div class="finder-pager" hidden="" id="keypad-pager"><button class="action secondary" id="keypad-prev" type="button">Previous</button><span id="keypad-page"></span><button class="action secondary" id="keypad-next" type="button">Next</button></div><p class="help">Catalogue prices and specifications are illustrative; stock is not verified. Enquire with the store before purchasing.</p></section>
+<section class="panel" data-service-panel="pickup" hidden="" id="pickup">
+<div class="service-section-title"><span aria-hidden="true" class="service-icon"><span class="service-glyph glyph-bag"></span></span><h2>Reserve &amp; Collect</h2></div><p>Select an available smartphone using Smart Mobile Finder and request one unit for a visit. A request does not hold stock until the store confirms; no payment is collected online.</p>
+<p class="notice" id="selected-phone">Select “Reserve for pickup” on an available smartphone.</p><p><a class="action secondary" data-open-service="finder" href="#finder">Choose a smartphone</a></p>
+<form class="request-form" data-type="PICKUP" hidden="" id="pickup-form">
+<div class="fields">
+<label>Full name<input autocomplete="name" maxlength="100" name="customerName" required=""/></label>
+<label>Mobile number<input autocomplete="tel" maxlength="18" name="phone" placeholder="10-digit Indian mobile number" required="" type="tel"/></label>
+<label>Preferred visit date<input class="visit-date" name="visitDate" required="" type="date"/></label>
+<label>Additional note (optional)<textarea maxlength="500" name="details" placeholder="Anything the shop should know?" rows="2"></textarea></label>
+</div>
+<label class="consent"><input name="acceptedRules" required="" type="checkbox"/><span>I agree to the store using my name and phone to respond to this pickup request.</span></label>
+<button class="action" type="submit">Request pickup</button>
+</form>
+<p class="notice" hidden="" id="pickup-message" role="status"></p>
+</section>
+<section class="panel" data-service-panel="exchange" hidden="" id="exchange">
+<div class="service-section-title"><span aria-hidden="true" class="service-icon"><span class="service-glyph glyph-swap">⇄</span></span><h2>Mobile exchange enquiry</h2></div>
+<p>Tell the shop about your existing phone. The final exchange value depends on its inspection and the shop's quotation.</p>
+<form class="request-form" data-type="EXCHANGE" id="exchange-form">
+<div class="fields">
+<label>Full name<input autocomplete="name" maxlength="100" name="customerName" required=""/></label>
+<label>Mobile number<input autocomplete="tel" maxlength="18" name="phone" placeholder="10-digit Indian mobile number" required="" type="tel"/></label>
+<label>Current mobile model<input maxlength="120" name="deviceModel" placeholder="Example: Samsung Galaxy A16, 128 GB" required=""/></label>
+<label>Condition<select name="deviceCondition" required=""><option value="">Choose condition</option><option value="WORKING">Working normally</option><option value="DAMAGED">Damaged but working</option><option value="NOT_WORKING">Not working</option></select></label>
+<label>Preferred visit date (optional)<input class="visit-date" name="visitDate" type="date"/></label>
+<label>Additional details (optional)<textarea maxlength="500" name="details" placeholder="Age, accessories or known faults" rows="2"></textarea></label>
+</div>
+<label class="consent"><input name="acceptedRules" required="" type="checkbox"/><span>I agree to the store using my name and phone to respond to this exchange enquiry.</span></label>
+<button class="action" type="submit">Request an exchange quote</button>
+</form>
+<p class="notice" hidden="" id="exchange-message" role="status"></p>
+</section>
+<section class="panel" data-service-panel="repair" hidden="" id="repair">
+<div class="service-section-title"><span aria-hidden="true" class="service-icon"><span class="service-glyph glyph-repair"></span></span><h2>Mobile repair booking</h2></div>
+<p>Request a visit for a device inspection. Repair price and timing are confirmed by the store after checking the device.</p>
+<form class="request-form" data-type="REPAIR" id="repair-form">
+<div class="fields">
+<label>Full name<input autocomplete="name" maxlength="100" name="customerName" required=""/></label>
+<label>Mobile number<input autocomplete="tel" maxlength="18" name="phone" placeholder="10-digit Indian mobile number" required="" type="tel"/></label>
+<label>Mobile model<input maxlength="120" name="deviceModel" placeholder="Brand and model" required=""/></label>
+<label>Preferred visit date<input class="visit-date" name="visitDate" required="" type="date"/></label>
+<label class="wide">Describe the problem<textarea maxlength="500" name="details" placeholder="Screen, battery, charging or another issue" required="" rows="3"></textarea></label>
+</div>
+<label class="consent"><input name="acceptedRules" required="" type="checkbox"/><span>I agree to the store using my name and phone to arrange this repair visit.</span></label>
+<button class="action" type="submit">Request repair visit</button>
+</form>
+<p class="notice" hidden="" id="repair-message" role="status"></p>
+</section>
+</main>
+<footer class="wrap footer">Sailaja Mobiles · Kodad · Your requests are visible only to authorized store staff. Never provide passwords, PINs or payment details through these forms. <a href="/contact.html">Contact the store</a></footer>
+</body>
+</html>

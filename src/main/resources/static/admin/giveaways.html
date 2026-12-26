@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Giveaway Management | Sailaja Mobiles</title>
+    <link rel="stylesheet" href="./admin.css">
+    <script src="./giveaways.js" defer></script>
+<link rel="stylesheet" href="/admin/admin-navigation.css">
+</head>
+<body>
+<header class="admin-shared-header">
+    <a class="admin-nav-brand" href="/admin/index.html" aria-label="Sailaja Mobiles admin overview">
+        <span class="admin-nav-mark" aria-hidden="true">S.</span>
+        <span class="admin-nav-brand-text"><strong>Sailaja Mobiles</strong><small>Store administration</small></span>
+    </a>
+    <nav class="admin-nav-links" aria-label="Admin navigation">
+        <a href="/admin/index.html">Products</a>
+        <a href="/admin/giveaways.html" aria-current="page">Giveaways</a>
+        <a href="/admin/services.html">Store services</a>
+        <a href="/" target="_blank" rel="noopener">View website</a>
+        <button id="logout" class="admin-nav-signout button secondary" type="button" disabled>Sign out</button>
+    </nav>
+</header>
+
+<main class="dashboard">
+    <section class="page-heading">
+        <div>
+            <h1>Giveaway management</h1>
+            <p>Manage campaigns, prizes and winner announcements.</p>
+        </div>
+        <button id="add" class="button primary" disabled>+ Add giveaway</button>
+    </section>
+
+    <p id="message" class="message" role="status">Loading giveaways...</p>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h2>All giveaways</h2>
+            <button id="refresh" class="button secondary">Refresh</button>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Giveaways">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Title</th>
+                        <th scope="col">Prize</th>
+                        <th scope="col">Start date</th>
+                        <th scope="col">End date</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="giveaway-table"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="editor" class="panel" hidden>
+        <div class="panel-heading">
+            <h2 id="editor-title">Add giveaway</h2>
+            <button id="cancel" class="button secondary" type="button">Cancel</button>
+        </div>
+
+        <form id="giveaway-form">
+            <fieldset id="fields" disabled>
+                <div class="form-grid">
+                    <label>Giveaway title
+                        <input id="title" maxlength="150" required>
+                    </label>
+                    <label>Prize
+                        <input id="prize" maxlength="200" required>
+                    </label>
+                    <label>Start date
+                        <input id="startDate" type="date" min="1000-01-01" max="9999-12-31" required>
+                    </label>
+                    <label>End date
+                        <input id="endDate" type="date" min="1000-01-01" max="9999-12-31" required>
+                    </label>
+                    <label class="full-width">Description (English / Telugu)
+                        <textarea id="description" maxlength="4000" rows="3"></textarea>
+                    </label>
+                    <label class="full-width">Participation instructions / rules
+                        <textarea id="participationInstructions" maxlength="4000" rows="4"></textarea>
+                    </label>
+                    <label class="full-width">Image path (optional)
+                        <input id="imageUrl" maxlength="255" placeholder="./IMAGES/giveaway.jpg">
+                        <small>Use an existing JPG, PNG or WebP file in the IMAGES folder.</small>
+                    </label>
+                    <label>Status
+                        <select id="status">
+                            <option value="DRAFT">Draft (hidden)</option>
+                            <option value="PUBLISHED">Published (within dates)</option>
+                            
+                        </select>
+                        <small>New giveaways must first be saved as drafts.</small>
+                    </label>
+                    <label id="winner-field" class="full-width" hidden>
+                        Winner announcement (generated from draw)
+                        <textarea id="winnerAnnouncement" maxlength="500" rows="3"></textarea>
+                        <small>The winner is selected from registered participants on the Participants page.</small>
+                    </label>
+                </div>
+                <p id="form-message" class="message" role="status"></p>
+                <div class="form-actions">
+                    <button class="button primary" type="submit">Save giveaway</button>
+                </div>
+            </fieldset>
+        </form>
+    </section>
+</main>
+</body>
+</html>

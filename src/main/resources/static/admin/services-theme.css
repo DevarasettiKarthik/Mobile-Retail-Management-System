@@ -1,0 +1,38 @@
+/* Admin services only. Do not change the shared customer store-services.css. */
+.admin {
+    --navy:#153e34;--ink:#223b35;--muted:#657970;--line:#dce6de;
+}
+.admin body { background:radial-gradient(ellipse at 100% 0%,#d9e8df 0%,transparent 42%),#edf2ee;font-family:"Segoe UI",system-ui,-apple-system,sans-serif; }
+.admin .top { background:linear-gradient(105deg,#193f35,#102f29);box-shadow:0 5px 18px #113a2b26;border:0; }
+.admin .nav { min-height:74px; }
+.admin .brand { display:flex;gap:4px;align-items:center;font-size:19px;font-weight:750;color:#fff; }
+.admin .brand::before { content:"S.";display:grid;place-items:center;width:39px;height:39px;color:#153e34;background:#d7ebd8;border-radius:11px;margin-right:8px;letter-spacing:-.1em;font-weight:850;font-size:23px;padding-right:3px; }
+.admin .nav nav { gap:7px; }
+.admin .nav nav a { font-size:13px;padding:10px 12px;border-radius:8px;font-weight:650; }
+.admin .nav nav a:hover { text-decoration:none;background:#ffffff16; }
+.admin .wrap { width:min(1380px,94%); }
+.admin .admin-title { margin:30px 0 20px;padding:clamp(22px,3.6vw,36px);color:#fff;background:linear-gradient(112deg,#164a3b,#1d5a48 68%,#286c58);border-radius:20px;position:relative;isolation:isolate;overflow:hidden;box-shadow:0 10px 25px #1b4f3d21; }
+.admin .admin-title::before { content:"";position:absolute;z-index:-1;pointer-events:none;width:360px;height:360px;top:-140px;right:20px;border:1px solid #d8f6e342;border-radius:50%;box-shadow:0 0 0 40px #ffffff08,0 0 0 80px #ffffff08; }
+.admin .admin-title h1 { color:white;letter-spacing:-.045em;font-size:clamp(27px,3.2vw,40px); }
+.admin .admin-title p { color:#d1e6d9;margin:0;font-size:14px; }
+.admin .panel { margin:20px 0;padding:clamp(16px,2.4vw,28px);border-color:#dce7df;border-radius:16px;box-shadow:0 9px 32px rgba(28,60,47,.065); }
+.admin .panel h2 { color:#193f35;font-size:21px;font-weight:740;letter-spacing:-.035em; }
+.admin .panel>p { font-size:14px; }
+.admin .fields { display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;padding:14px;background:#f4f7f4;border:1px solid #e5ece6;border-radius:12px; }
+.admin .fields label { min-width:180px;flex:0 1 220px;font-size:13px;color:#2a483c;font-weight:700; }
+.admin .fields input,.admin .fields select,.admin .status-select,.admin .admin-note { border-color:#ccdad0;background:#fff;border-radius:9px; }
+.admin .fields input:focus,.admin .fields select:focus,.admin .status-select:focus,.admin .admin-note:focus { outline:none;border-color:#509574;box-shadow:0 0 0 3px #50957420; }
+.admin .action { background:#205b46;min-height:42px;padding:10px 15px;font-size:13px;font-weight:700;border-radius:10px;box-shadow:0 3px 10px #205b461f; }
+.admin .action:hover:not(:disabled) { background:#2b7056; }
+.admin .action.secondary { background:#fff;color:#254e3d;border-color:#cbdad0;box-shadow:none; }
+.admin .action.secondary:hover:not(:disabled) { background:#ecf4ef; }
+.admin .table-scroll { border-color:#dae6dc;border-radius:12px; }
+.admin table { min-width:700px;font-size:14px; }
+.admin th { background:#e4eee7;color:#315647;font-size:12px;font-weight:750;letter-spacing:.02em;white-space:nowrap; }
+.admin th,.admin td { padding:15px 16px;border-bottom-color:#e6ede8; }
+.admin tbody tr:nth-child(even) { background:#f9fbf9; }
+.admin tbody tr:hover { background:#eef5ef; }
+.admin .warn { color:#8b531a; }
+.admin .out { color:#a63830; }
+.admin .private { color:#687f73; }
+@media(max-width:650px){.admin .admin-title{margin-top:18px;border-radius:15px}.admin .fields label{flex:1 1 100%;min-width:0}.admin .fields .action{width:100%}.admin .nav nav a{padding:8px;font-size:12px}.admin .panel{border-radius:13px}.admin td,.admin th{padding:12px}.admin .admin-title::before{right:-120px}}
